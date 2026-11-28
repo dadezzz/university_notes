@@ -15,7 +15,7 @@
     dominant-baseline="alphabetic"
     font-family="Excalifont, Xiaolai, sans-serif, Segoe UI Emoji"
     font-size="20"
-    style="white-space:pre"
+    style="white-space: pre;"
     transform="translate(355 10)"
   >
     V
@@ -26,7 +26,7 @@
     dominant-baseline="alphabetic"
     font-family="Excalifont, Xiaolai, sans-serif, Segoe UI Emoji"
     font-size="20"
-    style="white-space:pre"
+    style="white-space: pre;"
     transform="translate(47 206)"
   >
     I
@@ -37,7 +37,7 @@
     dominant-baseline="alphabetic"
     font-family="Excalifont, Xiaolai, sans-serif, Segoe UI Emoji"
     font-size="20"
-    style="white-space:pre"
+    style="white-space: pre;"
     transform="translate(10 92)"
   >
     legati dalla resistenza
@@ -55,7 +55,7 @@
     dominant-baseline="alphabetic"
     font-family="Excalifont, Xiaolai, sans-serif, Segoe UI Emoji"
     font-size="20"
-    style="white-space:pre"
+    style="white-space: pre;"
     transform="translate(670 197)"
   >
     Q
@@ -66,7 +66,7 @@
     dominant-baseline="alphabetic"
     font-family="Excalifont, Xiaolai, sans-serif, Segoe UI Emoji"
     font-size="20"
-    style="white-space:pre"
+    style="white-space: pre;"
     transform="translate(532 89)"
   >
     legati dal condensatore
@@ -84,7 +84,7 @@
     dominant-baseline="alphabetic"
     font-family="Excalifont, Xiaolai, sans-serif, Segoe UI Emoji"
     font-size="20"
-    style="white-space:pre"
+    style="white-space: pre;"
     transform="translate(35 356)"
   >
     legati dall&apos;induttore
@@ -95,7 +95,7 @@
     dominant-baseline="alphabetic"
     font-family="Excalifont, Xiaolai, sans-serif, Segoe UI Emoji"
     font-size="20"
-    style="white-space:pre"
+    style="white-space: pre;"
     transform="translate(378 463)"
   >
     ϕB
@@ -113,7 +113,7 @@
     dominant-baseline="alphabetic"
     font-family="Excalifont, Xiaolai, sans-serif, Segoe UI Emoji"
     font-size="20"
-    style="white-space:pre"
+    style="white-space: pre;"
     transform="translate(225 155)"
   >
     legati da Faraday-Neumann-Lenz
@@ -131,7 +131,7 @@
     dominant-baseline="alphabetic"
     font-family="Excalifont, Xiaolai, sans-serif, Segoe UI Emoji"
     font-size="20"
-    style="white-space:pre"
+    style="white-space: pre;"
     transform="translate(374 216)"
   >
     I(t) = dQ(t) / dt
