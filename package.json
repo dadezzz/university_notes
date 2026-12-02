@@ -16,7 +16,7 @@
     "astro": "7.4.13",
     "hast-util-from-html": "2.1.0",
     "hast-util-to-html": "9.0.7",
-    "sharp": "0.35.5",
+    "sharp": "0.35.6",
     "typescript": "6.0.3",
     "unified": "11.0.5",
     "unist-util-visit": "5.2.0",
