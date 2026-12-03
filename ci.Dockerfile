@@ -1,5 +1,5 @@
 FROM ghcr.io/typst/typst:0.15.1@sha256:032e292249bcd378480cc7c142cfa324b63ef8aadeb88d7e7230320c4c9c422f AS typst
-FROM git.zarantonello.dev/infra/ci-pnpm:v2026.12.01.1@sha256:3adad63c22019b498675ea3e57aa690f69fdccd10d3e397a5677352199d20aac
+FROM git.zarantonello.dev/infra/ci-pnpm:v2026.12.03.1@sha256:d4f96f9236eb773608a803795f0740f8c99cfa419b2616d2f4f056c9965c251a
 
 # renovate: datasource=github-tags depName=typstyle-rs/typstyle versioning=semver
 ENV TYPSTYLE_VERSION="v0.15.3"
