@@ -1,7 +1,7 @@
 services:
   workspace:
     entrypoint: sleep infinity
-    image: git.zarantonello.dev/university/notes-ci:v2026.12.03.1@sha256:8c957d305a7235a3d78729edaf72432664b89901fd79e4d32782f5847ce1051b
+    image: git.zarantonello.dev/university/notes-ci:v2026.12.06.1@sha256:714c4f48c813bd10988bc638bd6688b4049dd2579eee5d36eaea3812ea565922
     ports:
       - 4321:4321
     volumes:
