@@ -1,4 +1,4 @@
-FROM git.zarantonello.dev/university/notes-ci:v2026.12.06.1@sha256:714c4f48c813bd10988bc638bd6688b4049dd2579eee5d36eaea3812ea565922 AS builder
+FROM git.zarantonello.dev/university/notes-ci:v2026.12.07.1@sha256:1d82448bc11001bcbf780a12670aafea7d0b17aa2324de9cc18200223156eeea AS builder
 
 WORKDIR /srv
 
