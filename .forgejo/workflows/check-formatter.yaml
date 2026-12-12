@@ -5,7 +5,7 @@ concurrency:
 jobs:
   check:
     container:
-      image: git.zarantonello.dev/university/notes-ci:v2026.12.10.1@sha256:5845c2abd1d58959edad1a2fd72208ef4658a3872e747111d00df11485539ea1
+      image: git.zarantonello.dev/university/notes-ci:v2026.12.11.1@sha256:7c5626eb0c3c2bbd84e81db0d17e83f92015fab7057acf63d61420a68d61e0af
       volumes:
         - forgejo-runner-cache-pnpm:/usr/local/pnpm/store
     name: Checks with formatters
