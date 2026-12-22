@@ -5,7 +5,7 @@ concurrency:
 jobs:
   check:
     container:
-      image: git.zarantonello.dev/university/notes-ci:v2026.12.20.1@sha256:6bcc32be73ad6b8a9b3f4bd42ed318a5d2c3f76b69b7c945ad073b55d3f7ea6c
+      image: git.zarantonello.dev/university/notes-ci:v2026.12.21.1@sha256:ace4bbda1aa2f3527978ae95b60ad0b23c00b357648168cd4903c22f851721df
       volumes:
         - forgejo-runner-cache-pnpm:/usr/local/pnpm/store
         - forgejo-runner-cache-typst:/root/.cache/typst
