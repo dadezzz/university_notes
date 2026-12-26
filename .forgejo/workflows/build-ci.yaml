@@ -2,38 +2,54 @@ concurrency:
   cancel-in-progress: true
   group: ${{ forge.ref }}-${{ forge.workflow }}
 
+enable-openid-connect: true
+
 jobs:
   build:
     container:
       image: git.zarantonello.dev/infra/ci-podman:v2026.12.16.2@sha256:feef976e532496bebf60d414d1fabae5b7830e2b6e312c137b48cdd32fe9b6fe
       volumes:
         - forgejo-runner-cache-podman:/var/lib/containers/storage
-    name: Build the CI container
+    name: Build the CI image
     runs-on: srv-hetz-nbg-0
     steps:
+      - id: token
+        name: Get ID token
+        uses: https://git.zarantonello.dev/infra/ci/actions/token@d8382fac027493d140c08225238737b47a2a0e92 # v2026.12.19
+        with:
+          audience: u:5:f2c5c230-f252-4cfc-825f-5bf03a55140d
+      - name: Clone the repository
+        uses: https://git.zarantonello.dev/infra/ci/actions/git/checkout@d8382fac027493d140c08225238737b47a2a0e92 # v2026.12.19
+        with:
+          auth-token: ${{ forge.token }}
+          auth-user: ci-bot
+      - name: Login to the container registry
+        uses: https://git.zarantonello.dev/infra/ci/actions/podman/login@d8382fac027493d140c08225238737b47a2a0e92 # v2026.12.19
+        with:
+          auth-token: ${{ steps.token.outputs.token }}
+          auth-user: ci-bot
+          registry: git.zarantonello.dev
       - name: Set environment variables
         run: |
           RAW_TAG="${{ forge.ref_name }}"
-          TAG="${RAW_TAG#ci-}"
-          echo "TAG=$TAG" >> $FORGEJO_ENV
-          echo "IMAGE=git.zarantonello.dev/${{ forge.repository }}-ci:$TAG" >> $FORGEJO_ENV
-      - name: Clone the repository
-        run: |
-          git clone --filter=blob:none --no-checkout https://${{ forge.token }}:x-oauth-basic@git.zarantonello.dev/${{ forge.repository }} ${{ forge.workspace }};
-          git checkout --quiet ${{ forge.sha }};
-      - name: Login to the container registry
-        run: podman login git.zarantonello.dev -u ci-bot -p ${{ secrets.CI_BOT_REGISTRY_TOKEN }}
+          echo "TAG=${RAW_TAG#ci-}" >> $FORGEJO_ENV
+          echo "IMAGE=git.zarantonello.dev/${{ forge.repository }}-ci" >> $FORGEJO_ENV
       - name: Build the container image
         run: |
           podman build --network=host \
             --annotation org.opencontainers.image.source="https://git.zarantonello.dev/${{ forge.repository }}" \
             --annotation org.opencontainers.image.url="https://git.zarantonello.dev/${{ forge.repository }}" \
             --annotation org.opencontainers.image.revision="${{ forge.sha }}" \
-            --annotation org.opencontainers.image.version="${{ env.TAG }}" \
+            --annotation org.opencontainers.image.version="${{ forge.ref_name }}" \
             --file ci.Dockerfile \
             --tag ${{ env.IMAGE }} .
       - name: Push the container image
-        run: podman push ${{ env.IMAGE }}
+        uses: https://git.zarantonello.dev/infra/ci/actions/podman/push@d8382fac027493d140c08225238737b47a2a0e92 # v2026.12.19
+        with:
+          image: ${{ env.IMAGE }}
+          tags: >-
+            ${{ env.TAG }}
+            latest
 
 name: build-ci.yaml
 

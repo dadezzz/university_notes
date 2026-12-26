@@ -1,7 +1,13 @@
 {
+  "features": {
+    "ghcr.io/devcontainers/features/common-utils": {}
+  },
   "customizations": {
     "vscode": {
-      "extensions": ["myriad-dreamin.tinymist", "astro-build.astro-vscode", "biomejs.biome"]
+      "extensions": ["myriad-dreamin.tinymist", "astro-build.astro-vscode", "biomejs.biome"],
+      "settings": {
+        "terminal.integrated.defaultProfile.linux": "bash"
+      }
     }
   },
   "dockerComposeFile": "docker-compose.yaml",

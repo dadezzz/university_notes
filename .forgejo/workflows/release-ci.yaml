@@ -2,24 +2,32 @@ concurrency:
   cancel-in-progress: true
   group: ${{ forge.ref }}-${{ forge.workflow }}
 
+enable-openid-connect: true
+
 jobs:
   release:
     container:
       image: git.zarantonello.dev/infra/ci-semantic-release:v2026.12.22.1@sha256:fd6725c542d096f1e32b80891ce7a49df3b32d1d17f84b961357211bf5968c2f
-    name: Generate next CI release tag
+    name: Generate next CI image release tag
     runs-on: srv-generic
     steps:
+      - id: token
+        name: Get ID token
+        uses: https://git.zarantonello.dev/infra/ci/actions/token@d8382fac027493d140c08225238737b47a2a0e92 # v2026.12.19
+        with:
+          audience: u:5:b634374a-d5ae-4bf1-9dcd-cfe241397c9d
       - name: Clone the repository
-        run: |
-          git clone --filter=blob:none --no-checkout https://${{ secrets.CI_BOT_TOKEN }}:x-oauth-basic@git.zarantonello.dev/${{ forge.repository }} ${{ forge.workspace }};
-          git checkout --quiet ${{ forge.sha }};
+        uses: https://git.zarantonello.dev/infra/ci/actions/git/checkout@d8382fac027493d140c08225238737b47a2a0e92 # v2026.12.19
+        with:
+          auth-token: ${{ steps.token.outputs.token }}
+          auth-user: ci-bot
+          git-email: ${{ vars.CI_BOT_GIT_EMAIL }}
+          git-name: ${{ vars.CI_BOT_GIT_NAME }}
       - name: Generate and push the tag
         run: |
-          git config --global user.name "CI [bot]"
-          git config --global user.email "ci-bot@git.zarantonello.dev"
-
+          PREFIX="ci-v"
           DATE=$(date -u +'%Y.%m.%d')
-          PREV_TAG=$(git tag -l "ci-v${DATE}.*" | sort -V | tail -n1)
+          PREV_TAG=$(git tag -l "${PREFIX}${DATE}.*" | sort -V | tail -n1)
 
           if [ -z "$PREV_TAG" ]; then
             REVISION=1
@@ -27,7 +35,7 @@ jobs:
             REVISION=$(( ${PREV_TAG##*.} + 1 ))
           fi
 
-          NEW_TAG="ci-v${DATE}.${REVISION}"
+          NEW_TAG="${PREFIX}${DATE}.${REVISION}"
 
           git tag "$NEW_TAG"
           git push origin "$NEW_TAG"
