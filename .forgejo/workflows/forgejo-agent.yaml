@@ -7,7 +7,7 @@ enable-openid-connect: true
 jobs:
   respond:
     container:
-      image: git.zarantonello.dev/university/notes-ci:v2026.12.22.1@sha256:3fb9fc69014a5ab7e8d490fc5d384ab714614b10322cff33a2babf4392475ccf
+      image: git.zarantonello.dev/university/notes-ci:v2026.12.26.1@sha256:a4fde620e71cdf72dfbb66635b2d7118da7633069f6d83219becb11491f45739
       # The composite action in action.yaml can save the binary to speed up
       # subsequent runs.
       volumes:
@@ -37,7 +37,7 @@ jobs:
           ${{ vars.PI_SETTINGS_JSON }}
           EOF
       - name: Generate response
-        uses: https://git.zarantonello.dev/projects/forgejo-agent@f727293d356f47b06da6fe7a7b28250bff7c6137 # v1.11.37
+        uses: https://git.zarantonello.dev/projects/forgejo-agent@8f2f4b8cf3908bdea460fa7cc578d8e1b8749ea1 # v1.11.38
         with:
           auth-token: ${{ steps.token.outputs.token }}
           auth-username: ci-bot
