@@ -14,7 +14,7 @@ spec:
         apps.zarantonello.dev/namespace: university-notes
     spec:
       containers:
-        - image: git.zarantonello.dev/university/notes:v3.27.6@sha256:c417e636d4c8f40fd0d2257d5bdd1ec06fa43e780adbede97021f6bc61864188
+        - image: git.zarantonello.dev/university/notes:v3.27.7@sha256:74ad92ba9abd0aaff2d5bc79d4bff7b92f7e0da9cfb852d06a2bf2920670c173
           name: notes
           ports:
             - containerPort: 80
